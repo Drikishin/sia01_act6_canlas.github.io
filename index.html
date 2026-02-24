@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bogus Retailer - Product Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Logo and Title -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="bogsret.png" alt="Bogus Retailer Logo" class="logo-img" onerror="this.style.display='none'">
+                </div>
+                <div class="title-section">
+                    <h1>Bogus Retailer</h1>
+                    <p class="tagline">Your Ultimate Shopping Dashboard</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Control Section -->
+        <section class="controls">
+            <div class="filter-group">
+                <label for="categoryFilter">Filter by Category:</label>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <input type="text" id="searchBox" placeholder="Search products...">
+            </div>
+            <button id="loadBtn" class="load-btn">Load Products</button>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <h2>Available Products</h2>
+            <div id="productsGrid" class="products-grid">
+                <div class="loading-card">Loading products...</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Popup for Product Details -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <div class="modal-body">
+                <div class="product-image">
+                    <img id="modalImage" src="" alt="Product Image">
+                </div>
+                <div class="product-info">
+                    <h2 id="modalTitle"></h2>
+                    <div class="info-row">
+                        <span class="label">Category:</span>
+                        <span id="modalCategory" class="value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Price:</span>
+                        <span id="modalPrice" class="value price-highlight"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Rating:</span>
+                        <div class="rating-display">
+                            <span id="modalRating" class="value"></span>
+                            <span id="modalCount" class="rating-count"></span>
+                        </div>
+                    </div>
+                    <div class="info-row full-width">
+                        <span class="label">Description:</span>
+                        <p id="modalDescription" class="description-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
